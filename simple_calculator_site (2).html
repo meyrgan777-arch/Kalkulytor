@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор замеров — Актив Строй Газ</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px}
+.card{background:#fff;max-width:650px;margin:auto;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.1)}
+h2{text-align:center}
+label{display:block;margin-top:10px}
+input{width:100%;padding:8px;margin-top:4px}
+button{margin-top:20px;width:100%;padding:12px;background:#2ecc71;color:#fff;border:none;font-size:16px;border-radius:6px}
+.result{margin-top:20px;font-size:20px;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Калькулятор замеров</h2>
+
+<h3>Метраж трубы</h3>
+<label>DN15 (м)</label><input id="dn15" type="number">
+<label>DN20 (м)</label><input id="dn20" type="number">
+<label>DN25 (м)</label><input id="dn25" type="number">
+<label>DN32 (м)</label><input id="dn32" type="number">
+<label>DN40 (м)</label><input id="dn40" type="number">
+<label>DN57 (м)</label><input id="dn57" type="number">
+
+<h3>Опорные стойки</h3>
+<label>Стойка DN32 (шт)</label><input id="stand32" type="number">
+<label>Стойка DN40 (шт)</label><input id="stand40" type="number">
+
+<h3>Оборудование</h3>
+<label>Цена котла</label><input id="boiler" type="number">
+<label>Количество коаксиальных дымоходов</label><input id="coax" type="number">
+<label>Сигнализатор DN15</label><input id="sig15" type="number">
+<label>Сигнализатор DN20</label><input id="sig20" type="number">
+<label>Стабилизатор 0.5 кВт</label><input id="stab" type="number">
+<label>Диэлектрическая муфта DN20</label><input id="mufta" type="number">
+<label>Газовый рукав 1 м</label><input id="rukav" type="number">
+<label>Подводка сильфон</label><input id="silfon" type="number">
+<label>Газовый фильтр DN20</label><input id="filter" type="number">
+<label>Монтаж радиатора</label><input id="radInstall" type="number">
+<label>Радиатор биметалл</label><input id="radiator" type="number">
+<label>Газовый кран DN25</label><input id="kran" type="number">
+<label>Счетчик газа G4</label><input id="meter" type="number">
+<label>Гидрострелка</label><input id="hydro" type="number">
+<label>Установка гидрострелки</label><input id="hydroInstall" type="number">
+
+<h3>Фиксированные услуги</h3>
+<label>Монтаж и подключение котла (шт)</label><input id="boilerInstall" type="number">
+<label>Сантехнический материал (шт)</label><input id="santeh" type="number">
+
+<button onclick="calc()">Посчитать</button>
+<div class="result" id="res">Итого: 0 ₸</div>
+</div>
+
+<script>
+// ЦЕНЫ (скрытые)
+const P_DN15=4500;
+const P_DN20=4500;
+const P_DN25=4500;
+const P_DN32=7300;
+const P_DN40=8300;
+const P_DN57=9700;
+
+const STAND32=25000;
+const STAND40=35000;
+
+const BOILER_INSTALL=50000;
+const COAX=20000;
+const SIG15=15000;
+const SIG20=17000;
+const STAB=8000;
+const MUFTA=5000;
+const RUKAV=5000;
+const SILFON=5000;
+const FILTER=5000;
+const RAD_INSTALL=10000;
+const RADIATOR=35000;
+const KRAN=15000;
+const METER=40000;
+const HYDRO=45000;
+const HYDRO_INSTALL=8000;
+const SANTEH=120000;
+const DOCS=150000;
+
+function v(id){return Number(document.getElementById(id).value)||0}
+
+function calc(){
+let total=
+ v('dn15')*P_DN15+
+ v('dn20')*P_DN20+
+ v('dn25')*P_DN25+
+ v('dn32')*P_DN32+
+ v('dn40')*P_DN40+
+ v('dn57')*P_DN57+
+ v('stand32')*STAND32+
+ v('stand40')*STAND40+
+ v('boiler')+
+ v('boilerInstall')*BOILER_INSTALL+
+ v('coax')*COAX+
+ v('sig15')*SIG15+
+ v('sig20')*SIG20+
+ v('stab')*STAB+
+ v('mufta')*MUFTA+
+ v('rukav')*RUKAV+
+ v('silfon')*SILFON+
+ v('filter')*FILTER+
+ v('radInstall')*RAD_INSTALL+
+ v('radiator')*RADIATOR+
+ v('kran')*KRAN+
+ v('meter')*METER+
+ v('hydro')*HYDRO+
+ v('hydroInstall')*HYDRO_INSTALL+
+ v('santeh')*SANTEH+
+ DOCS;
+
+document.getElementById('res').innerText='Итого: '+total.toLocaleString()+' ₸';
+}
+</script>
+
+</body>
+</html>
